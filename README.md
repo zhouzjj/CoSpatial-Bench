@@ -80,6 +80,10 @@ Main results use **option-order seed 42** and 495 questions per variant.
 
 ## Main Results
 
+<img src="images/base_em_ranking.png" alt="Exact Match rankings for 13 VLMs on the Base benchmark." width="100%">
+
+**Base benchmark:** Exact Match (EM) on 495 questions with option-order seed 42. Higher is better. The dashed line is the mean of 10,000 random runs (**9.68%**).
+
 - **Complete recognition remains difficult.** The best EM is **33.13%** on both Base and Augmented, achieved by Gemini 3.8 Flash High and Claude Opus 5.5 High, respectively.
 - **Correct selections can still be incomplete.** On **53.9% of multi-answer Base questions**, Gemini 3.8 Flash selects a nonempty, error-free subset but omits other valid descriptions.
 - **Equal EM can hide different errors.** Qwen3.8-27B and Doubao Seed 2.0 Pro High both score **27.47 EM** on Base, but their EFC/FSR profiles differ substantially. Complete-set accuracy alone does not reveal the balance between omissions and false acceptance.
