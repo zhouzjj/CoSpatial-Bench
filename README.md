@@ -38,12 +38,12 @@ The closed laptop has four valid descriptions with different reference objects a
 | Resource | Status |
 | --- | --- |
 | Paper / arXiv link | Available: [arXiv:2612.02015](https://arxiv.org/abs/2612.02015) · [PDF](https://arxiv.org/pdf/2612.02015) |
-| Benchmark data | Release in preparation on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
+| Benchmark data | Available on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
 | Evaluation and training code | Not yet included in this repository |
 
 ## Dataset
 
-The benchmark data will be hosted at **[ucas-jason/CoSpatial-Bench](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)**. Dataset files have not yet been released. File organization and loading instructions will accompany the release.
+The benchmark data are available on **[ucas-jason/CoSpatial-Bench](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)**. Browse and download the released files from the [Hugging Face dataset repository](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench/tree/main).
 
 The paper reports the following dataset sizes:
 
