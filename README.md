@@ -39,7 +39,6 @@ The closed laptop has four valid descriptions with different reference objects a
 | --- | --- |
 | Paper / arXiv link | Available: [arXiv:2612.02015](https://arxiv.org/abs/2612.02015) · [PDF](https://arxiv.org/pdf/2612.02015) |
 | Benchmark data | Available on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
-| Evaluation and training code | Not yet included in this repository |
 
 ## Dataset
 
