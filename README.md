@@ -1,7 +1,8 @@
 # Do Large VLMs Understand Spatial Relations? Benchmarking Omni-relation Spatial Understanding
 
 
-![Paper: coming soon](https://img.shields.io/badge/Paper-coming_soon-lightgrey)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.02015-b31b1b)](https://arxiv.org/abs/2612.02015)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-red)](https://arxiv.org/pdf/2612.02015)
 [![Dataset: Hugging Face](https://img.shields.io/badge/Dataset-Hugging_Face-yellow)](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)
 
 <img src="images/teaser.jpg" alt="One target admits several valid spatial descriptions. The complete answer set is A, B, C, E." width="100%">
@@ -36,7 +37,7 @@ The closed laptop has four valid descriptions with different reference objects a
 
 | Resource | Status |
 | --- | --- |
-| Paper / arXiv link | Coming soon |
+| Paper / arXiv link | Available: [arXiv:2612.02015](https://arxiv.org/abs/2612.02015) · [PDF](https://arxiv.org/pdf/2612.02015) |
 | Benchmark data | Release in preparation on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
 | Evaluation and training code | Not yet included in this repository |
 
@@ -127,13 +128,15 @@ These results are evaluated on Base. SFT reports mean single-response scores ove
 
 ## Citation
 
-If you use CoSpatial-Bench in your research, please cite the paper. The entry below will be updated when the arXiv record is available.
+If you use CoSpatial-Bench in your research, please cite our [paper](https://arxiv.org/abs/2612.02015):
 
 ```bibtex
 @misc{zhou2026cospatialbench,
   title  = {Do Large VLMs Understand Spatial Relations? Benchmarking Omni-relation Spatial Understanding},
   author = {Jiajing Zhou and Guoqing Ma and Shangpin Peng and Weinong Wang and Takashi Isobe and Jun Yu and Xin Li and Wenjie Pei},
-  year   = {2026},
-  url    = {https://github.com/zhouzjj/CoSpatial-Bench}
+  year          = {2026},
+  eprint        = {2612.02015},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.02015}
 }
 ```
