@@ -19,7 +19,7 @@ The closed laptop has four valid descriptions with different reference objects a
 1. Harbin Institute of Technology
 2. The Chinese University of Hong Kong Shenzhen
 3. The Hong Kong University of Science and Technology
-4. Tencent
+4. Xi'an Jiaotong University
 5. Advanced Micro Devices
 6. Peng Cheng Laboratory
 
