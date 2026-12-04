@@ -1,7 +1,7 @@
 # Do Large VLMs Understand Spatial Relations? Benchmarking Omni-relation Spatial Understanding
 
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.02015-b31b1b)](https://arxiv.org/abs/2612.02015)
+
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-red)](https://arxiv.org/pdf/2612.02015)
 [![Dataset: Hugging Face](https://img.shields.io/badge/Dataset-Hugging_Face-yellow)](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)
 
