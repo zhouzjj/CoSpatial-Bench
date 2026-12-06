@@ -2,6 +2,7 @@
 
 
 
+[![Project Page](https://img.shields.io/badge/Project-Website-blue)](https://zhouzjj.github.io/CoSpatial-Bench/)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-red)](https://arxiv.org/pdf/2612.02015)
 [![Dataset: Hugging Face](https://img.shields.io/badge/Dataset-Hugging_Face-yellow)](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)
 
@@ -11,13 +12,15 @@ The closed laptop has four valid descriptions with different reference objects a
 
 **CoSpatial-Bench** evaluates whether vision-language models can recognize **all and only the valid spatial descriptions of one target** within a supplied candidate set. A model may correctly locate an object relative to one reference object while missing another valid relation or accepting an unsupported description. Our multi-select task makes both omissions and false selections visible.
 
-**Authors:** Jiajing Zhou<sup>1</sup>, Guoqing Ma<sup>2</sup>, Shangpin Peng<sup>3</sup>, Weinong Wang<sup>4</sup>, Takashi Isobe<sup>5</sup>, Jun Yu<sup>1</sup>, Xin Li<sup>6</sup>, Wenjie Pei<sup>1</sup>.
+**Authors:** Jiajing Zhou<sup>1,*</sup>, Guoqing Ma<sup>2,*</sup>, Shangpin Peng<sup>3</sup>, Weinong Wang<sup>4,‡</sup>, Takashi Isobe<sup>5</sup>, Jun Yu<sup>1</sup>, Xin Li<sup>6,†</sup>, Wenjie Pei<sup>1,†</sup>.
+
+\* Equal contribution · † Corresponding authors · ‡ Project lead
 
 <details>
 <summary>Affiliations</summary>
 
-1. Harbin Institute of Technology
-2. The Chinese University of Hong Kong Shenzhen
+1. Harbin Institute of Technology, Shenzhen
+2. The Chinese University of Hong Kong, Shenzhen
 3. The Hong Kong University of Science and Technology
 4. Xi'an Jiaotong University
 5. Advanced Micro Devices
@@ -37,6 +40,7 @@ The closed laptop has four valid descriptions with different reference objects a
 
 | Resource | Status |
 | --- | --- |
+| Interactive project page | [Website](https://zhouzjj.github.io/CoSpatial-Bench/) · [Source](docs/) |
 | Paper / arXiv link | Available: [arXiv:2612.02015](https://arxiv.org/abs/2612.02015) · [PDF](https://arxiv.org/pdf/2612.02015) |
 | Benchmark data | Available on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
 

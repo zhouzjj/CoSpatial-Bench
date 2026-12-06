@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>CoSpatial-Bench · Benchmarking Omni-relation Spatial Understanding</title>
+  <meta name="description" content="Can a vision–language model recognize every valid spatial description of a target? Explore CoSpatial-Bench, try examples, and compare 13 models.">
+  <link rel="canonical" href="https://zhouzjj.github.io/CoSpatial-Bench/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhouzjj.github.io/CoSpatial-Bench/">
+  <meta property="og:title" content="CoSpatial-Bench · Benchmarking Omni-relation Spatial Understanding">
+  <meta property="og:description" content="Can a vision–language model recognize every valid spatial description of a target? Explore the benchmark, try examples, and compare 13 models.">
+  <meta property="og:image" content="https://zhouzjj.github.io/CoSpatial-Bench/assets/logo-space.png">
+  <meta property="og:image:width" content="740">
+  <meta property="og:image:height" content="225">
+  <meta property="og:image:alt" content="A golden target cube surrounded by blue and green reference objects on spatial orbits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CoSpatial-Bench · Benchmarking Omni-relation Spatial Understanding">
+  <meta name="twitter:description" content="Explore relational completeness in vision–language models, try examples, and compare 13 models.">
+  <meta name="twitter:image" content="https://zhouzjj.github.io/CoSpatial-Bench/assets/logo-space.png">
+  <meta name="twitter:image:alt" content="A golden target cube surrounded by blue and green reference objects on spatial orbits.">
+  <meta name="citation_title" content="Do Large VLMs Understand Spatial Relations? Benchmarking Omni-relation Spatial Understanding">
+  <meta name="citation_author" content="Jiajing Zhou">
+  <meta name="citation_author" content="Guoqing Ma">
+  <meta name="citation_author" content="Shangpin Peng">
+  <meta name="citation_author" content="Weinong Wang">
+  <meta name="citation_author" content="Takashi Isobe">
+  <meta name="citation_author" content="Jun Yu">
+  <meta name="citation_author" content="Xin Li">
+  <meta name="citation_author" content="Wenjie Pei">
+  <meta name="citation_arxiv_id" content="2612.02015">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.02015">
+  <link rel="icon" href="assets/mark.svg?v=research-flow-15" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=website-review-19">
+  <script defer src="data.js?v=website-review-19"></script>
+  <script defer src="app.js?v=website-review-19"></script>
+  <script defer src="benchmark.js?v=pipeline-inline-16"></script>
+  <script defer src="evaluation.js?v=website-review-19"></script>
+  <script defer src="charts.js?v=website-review-19"></script>
+  <script type="module" src="space-scene.js?v=research-flow-15"></script>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to paper</a>
+  <header><div class="wrap nav">
+    <a href="#top" class="brand"><img src="assets/mark.svg?v=research-flow-15" alt="" width="32" height="34">CoSpatial<span>-Bench</span></a>
+    <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#task">Benchmark</a><a href="#metrics">Metrics</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+    <a class="repo" href="https://github.com/zhouzjj/CoSpatial-Bench">GitHub <span aria-hidden="true">↗</span></a>
+  </div><div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div></header>
+  <main id="top">
+    <section class="cover" aria-labelledby="paper-title">
+      <div class="earth-backdrop" id="earth-backdrop" aria-hidden="true"><img src="assets/earth-backdrop.png?v=research-flow-15" class="earth-poster" alt=""><canvas id="earth-canvas"></canvas></div>
+      <div class="wrap cover-content">
+        <div class="constellation" id="logo-stage" role="img" aria-label="One golden target cube surrounded by five distinct reference objects orbiting on three inclined planes, showing multiple spatial relations to the same target.">
+          <img class="logo-poster" src="assets/logo-space.png?v=research-flow-15" alt="" width="740" height="250">
+          <canvas id="logo-canvas" aria-hidden="true"></canvas>
+        </div>
+        <h1 id="paper-title"><strong>CoSpatial-Bench:</strong> Do Large VLMs Understand Spatial Relations?</h1>
+        <p class="paper-subtitle">Benchmarking <span class="omni-word">Omni-relation</span> Spatial Understanding</p>
+        <div class="publication-info" aria-label="Authors and paper resources">
+      <p class="authors"><span>Jiajing Zhou<sup>1,*</sup></span>, <span>Guoqing Ma<sup>2,*</sup></span>, <span>Shangpin Peng<sup>3</sup></span>, <span>Weinong Wang<sup>4,‡</sup></span>, <span>Takashi Isobe<sup>5</sup></span>, <span>Jun Yu<sup>1</sup></span>, <span>Xin Li<sup>6,†</sup></span>, <span>Wenjie Pei<sup>1,†</sup></span></p>
+        <div class="affiliations" aria-label="Author affiliations and contributions">
+          <p class="affiliation-list">
+            <span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span>
+            <span><sup>2</sup> The Chinese University of Hong Kong, Shenzhen</span>
+            <span><sup>3</sup> The Hong Kong University of Science and Technology</span>
+            <span><sup>4</sup> Xi'an Jiaotong University</span>
+            <span><sup>5</sup> Advanced Micro Devices</span>
+            <span><sup>6</sup> Peng Cheng Laboratory</span>
+          </p>
+          <p class="contributions"><span>* Equal contribution</span><span>† Corresponding authors</span><span>‡ Project lead</span></p>
+        </div>
+        <div class="resource-links" aria-label="Paper resources">
+          <a class="paper-resource" href="https://arxiv.org/abs/2612.02015" aria-label="Read the paper on arXiv"><img src="assets/paper.svg" alt=""><span>Paper</span></a>
+          <a href="https://github.com/zhouzjj/CoSpatial-Bench"><img class="github-symbol" src="assets/github.svg" alt=""><span>Code</span></a>
+          <a href="https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench"><img src="assets/huggingface.svg" alt=""><span>Dataset</span></a>
+        </div>
+        </div>
+        <a class="cover-next" href="#overview" aria-label="Explore the benchmark">Explore the benchmark <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section id="overview" class="section"><div class="wrap">
+      <div class="article-intro"><h2>Overview</h2>
+        <p>CoSpatial-Bench evaluates whether vision–language models can recognize all valid spatial descriptions of a target. A closed laptop can be in front of a vase, closer to the viewer than an open laptop, and directly under a pair of headphones. The task is to identify the full set of supported descriptions.</p>
+      </div>
+      <dl class="overview-stats">
+        <div><dt>495</dt><dd>Base–Augmented pairs</dd></div>
+        <div><dt>8</dt><dd>Image sources</dd></div>
+        <div><dt>3</dt><dd>Paired transformations</dd></div>
+        <div><dt>13</dt><dd>Evaluated VLMs</dd></div>
+      </dl>
+      <nav class="overview-links" aria-label="Explore the benchmark">
+        <a href="#task"><span>Task definition <b aria-hidden="true">↗</b></span><p>Select every valid spatial description, then compare paired questions.</p></a>
+        <a href="#statistics"><span>Benchmark statistics <b aria-hidden="true">↗</b></span><p>Explore the image sources, scene types and answer-set sizes.</p></a>
+        <a href="#pipeline"><span>Construction pipeline <b aria-hidden="true">↗</b></span><p>Follow candidate generation, label review and question assembly.</p></a>
+        <a href="#results"><span>Evaluation results <b aria-hidden="true">↗</b></span><p>Compare recognition, errors and post-training results.</p></a>
+      </nav>
+      <figure class="paper-figure teaser">
+        <div class="figure-frame"><img src="assets/paper-teaser.webp" width="2000" height="988" loading="lazy" alt="The paper’s original diagram shows a closed laptop, seven answer options, and lines connecting valid descriptions to reference objects."></div>
+        <figcaption><span><strong>Where is the closed laptop?</strong> A, B, C and E describe the target correctly. C locates it on the dining table and mentions the headphones. E uses the headphones alone.</span></figcaption>
+      </figure>
+    </div></section>
+    <section id="task" class="section"><div class="wrap">
+      <div class="article-intro"><h2>Task definition</h2><p>Given an image, a target and a list of candidate descriptions, select every description supported by the image. The spatial relation, reference object and essential qualifiers must all fit the question’s reference frame. If none of the descriptions holds, select “None of the above” alone.</p></div>
+      <div class="relation-story" id="relation-story" data-selection="complete" aria-labelledby="relation-story-title">
+        <div class="relation-visual">
+          <p class="relation-kicker">ONE TARGET / MULTIPLE REFERENCES</p>
+          <svg class="relation-map" viewBox="0 0 550 450" role="img" aria-labelledby="relation-map-title relation-map-desc">
+            <title id="relation-map-title">Four valid descriptions of the same closed laptop</title>
+            <desc id="relation-map-desc">A relation graph based on the paper teaser, not a reconstruction of object positions. A: in front of the vase. B: closer to the viewer than the open laptop. C: on the dining table with headphones on top. E: directly under the headphones.</desc>
+            <defs>
+              <radialGradient id="relation-halo"><stop stop-color="#7f84ff" stop-opacity=".34"/><stop offset="1" stop-color="#6c8df5" stop-opacity="0"/></radialGradient>
+              <linearGradient id="relation-gold" x2=".3" y2="1"><stop stop-color="#fff1bc"/><stop offset="1" stop-color="#efb55b"/></linearGradient>
+              <linearGradient id="relation-wire"><stop stop-color="#a5acff"/><stop offset=".5" stop-color="#7be7ee"/><stop offset="1" stop-color="#aa8aff"/></linearGradient>
+              <filter id="relation-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+            <ellipse cx="275" cy="229" rx="235" ry="190" fill="url(#relation-halo)"/>
+            <g class="relation-lattice" fill="none" stroke="#8dace0" stroke-width=".8">
+              <path d="m23 335 252-126 252 126-252 126Zm42 21 252-126m-210 147 252-126m-210 147 252-126m-84 147L65 230m294 147L107 251m294 105L149 272"/>
+              <ellipse cx="275" cy="232" rx="220" ry="106" transform="rotate(-18 275 232)"/>
+              <ellipse cx="275" cy="232" rx="220" ry="106" transform="rotate(28 275 232)"/>
+              <path d="M275 46v369" stroke-dasharray="3 7"/>
+            </g>
+            <g class="relation-branch" data-relation="E">
+              <path class="relation-beam" d="M275 218Q236 156 275 96"/>
+              <path class="relation-signal" d="M275 218Q236 156 275 96"/>
+              <text class="relation-label" x="234" y="149">under</text>
+              <g transform="translate(275 66)" class="reference-object">
+                <ellipse cy="29" rx="41" ry="12" fill="#0c2039" opacity=".6"/>
+                <circle r="37" fill="#222c58" stroke="#b1a0f0" stroke-opacity=".7"/>
+                <path d="M-18 10V-3a18 18 0 0 1 36 0v13" fill="none" stroke="#c9b9ff" stroke-width="7"/>
+                <rect x="-23" y="0" width="10" height="21" rx="5" fill="#9275d8"/><rect x="13" y="0" width="10" height="21" rx="5" fill="#c8b7ff"/>
+              </g>
+              <text class="reference-label" x="275" y="123">E · Headphones</text>
+            </g>
+            <g class="relation-branch" data-relation="A">
+              <path class="relation-beam" d="M245 234Q183 183 105 215"/>
+              <path class="relation-signal" d="M245 234Q183 183 105 215"/>
+              <text class="relation-label" x="161" y="189">in front of</text>
+              <g transform="translate(78 215)" class="reference-object">
+                <ellipse cy="31" rx="40" ry="11" fill="#0c2039" opacity=".6"/>
+                <circle r="37" fill="#153d51" stroke="#7ae3e1" stroke-opacity=".7"/>
+                <path d="M-10-23h20l-2 15c2 8 14 12 14 23 0 18-44 18-44 0 0-11 12-15 14-23Z" fill="#58bdbb"/>
+                <path d="M-10-23h10v46c-14-1-22-6-22-13 0-11 12-15 14-23Z" fill="#a1f3de" opacity=".55"/>
+                <ellipse cy="-23" rx="10" ry="3" fill="#c5fff3"/>
+              </g>
+              <text class="reference-label" x="78" y="272">A · Vase</text>
+            </g>
+            <g class="relation-branch" data-relation="B">
+              <path class="relation-beam" d="M309 234Q375 184 446 215"/>
+              <path class="relation-signal" d="M309 234Q375 184 446 215"/>
+              <text class="relation-label" x="394" y="189">closer to viewer</text>
+              <g transform="translate(474 215)" class="reference-object">
+                <ellipse cy="31" rx="40" ry="11" fill="#0c2039" opacity=".6"/>
+                <circle r="37" fill="#1c3a59" stroke="#8dc9f5" stroke-opacity=".7"/>
+                <path d="m-24 9 36 9 18-14-35-8Z" fill="#a1c9f6"/><path d="m-24 9-5-33 35 8 6 34Z" fill="#568cc6" stroke="#b7e3ff" stroke-width="2"/>
+                <path d="m-23 4-3-23 28 7 5 23Z" fill="#163e62"/><path d="m-20-12 20 5" stroke="#75e7e2" stroke-width="2"/>
+              </g>
+              <text class="reference-label" x="474" y="272">B · Open laptop</text>
+            </g>
+            <g class="relation-branch" data-relation="C">
+              <path class="relation-beam" d="M275 262Q318 315 275 356"/>
+              <path class="relation-signal" d="M275 262Q318 315 275 356"/>
+              <text class="relation-label" x="325" y="332">on</text>
+              <g transform="translate(275 377)" class="reference-object">
+                <ellipse cy="28" rx="43" ry="11" fill="#0c2039" opacity=".6"/>
+                <circle r="37" fill="#273654" stroke="#a7baf6" stroke-opacity=".7"/>
+                <path d="M-27-7v27m54-27v27M0 5v25" stroke="#7992cd" stroke-width="5"/>
+                <path d="m-32-9 29-14 35 14L3 8Z" fill="#b0c9ff"/><path d="m-32-9 35 17 29-17v7L3 15-32-2Z" fill="#728dcf"/>
+              </g>
+              <text class="reference-label" x="275" y="435">C · Dining table</text>
+            </g>
+            <ellipse cx="275" cy="258" rx="66" ry="18" fill="#070f26" opacity=".7"/>
+            <ellipse cx="275" cy="257" rx="72" ry="24" fill="none" stroke="#dcc28c" stroke-opacity=".4"/>
+            <path d="m222 230 48-26 58 23-48 28Z" fill="#ffc666" opacity=".4" filter="url(#relation-glow)"/>
+            <path d="m222 225 48-27 58 24-48 28Z" fill="url(#relation-gold)" stroke="#fff0bd" stroke-width="1.4"/>
+            <path d="m222 225 58 25v8l-58-25Z" fill="#ce923d"/><path d="m280 250 48-28v8l-48 28Z" fill="#f3bf68"/>
+            <path d="m268 220 10-5 9 4-10 5Z" fill="#fff9de"/>
+            <text class="target-label" x="275" y="177">SAME TARGET</text>
+            <text class="target-name" x="275" y="293">Closed laptop</text>
+          </svg>
+          <p class="relation-map-note">Relation graph from the teaser · positions are schematic</p>
+        </div>
+        <div class="relation-copy">
+          <p class="relation-kicker">RELATIONAL COMPLETENESS</p>
+          <h3 id="relation-story-title">One target.<br> Every valid description.</h3>
+          <p>The same object can be located through different relations and reference objects. Finding one correct description leaves other supported descriptions unresolved.</p>
+          <div class="relation-modes" role="group" aria-label="Compare partial and complete recognition">
+            <button type="button" data-relation-mode="single" aria-pressed="false">One valid description</button>
+            <button type="button" data-relation-mode="complete" aria-pressed="true">All valid descriptions</button>
+          </div>
+          <div class="relation-status" aria-live="polite" aria-atomic="true">
+            <strong id="relation-selection">Complete set: {A, B, C, E}</strong>
+            <p id="relation-explanation">All four valid descriptions are included. The unsupported options D, F and G are left out.</p>
+          </div>
+          <p class="relation-principle">Select <strong>all and only</strong> the valid descriptions in the supplied candidate set.</p>
+        </div>
+      </div>
+      <h3 class="subhead">How the paired questions differ</h3>
+      <p class="lead-in">Each Base question has one Augmented counterpart with the same image and target. The 495 pairs fall into three groups.</p>
+      <dl class="variants">
+        <div><dt>Attribute-based reference <small>324 pairs</small></dt><dd>The target name becomes a description of its function or properties. “The television” becomes “the device used to display or play audiovisual content.” The options and their answer key stay the same. <button type="button" class="inline-question" data-example="fireplace">Try this question&nbsp;↗</button></dd></div>
+        <div><dt>Person-centered viewpoint <small>142 pairs</small></dt><dd>A person in the image supplies the reference frame. At the dining table, the boy in gray defines “forward,” so the child in green must be located from his seat. <button type="button" class="inline-question" data-example="dining">Try this question&nbsp;↗</button></dd></div>
+        <div><dt>Horizontal mirror <small>29 pairs</small></dt><dd>The question asks the reader to imagine a left-to-right reflection. The displayed image, coordinate conventions and option letters stay fixed. In the matrix example, a shape moves from the right of a circle to its left. <button type="button" class="inline-question" data-example="matrix">Try this question&nbsp;↗</button></dd></div>
+      </dl>
+    <section id="examples" class="examples" aria-labelledby="sample-title">
+      <div class="section-heading"><div><h3 id="sample-title">Sample questions</h3><p class="sub">Choose a scene and select every description that answers the question.</p></div>
+        <div class="toggle" role="group" aria-label="Filter example split"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Base" aria-pressed="false">Base</button><button data-filter="Augmented" aria-pressed="false">Augmented</button></div>
+      </div>
+      <div class="card-grid" id="cards"></div>
+      <div class="gallery-foot"><span id="gallery-count" aria-live="polite"></span><div><button class="round" id="prev" type="button" aria-label="Previous examples">←</button><button class="round" id="next" type="button" aria-label="Next examples">→</button></div></div>
+    </section>
+    </div></section>
+    <section id="statistics" class="section"><div class="wrap">
+      <div class="article-intro"><h2>Benchmark statistics</h2><p>Five sources supply images of three-dimensional scenes. Three supply two-dimensional material, including diagrams, grids and mazes. Indoor scenes make up 49.3% of Base, followed by outdoor scenes at 30.9%.</p></div>
+      <div class="composition">
+        <figure class="paper-figure sources">
+          <div class="figure-frame"><img src="assets/scene-sources.webp" width="1150" height="957" loading="lazy" alt="Indoor scenes account for 49.3% of Base, outdoor scenes 30.9%, tabletops 10.9%, shelves 3.4%, grids and mazes 2.8%, and other scenes 2.6%."></div>
+          <figcaption><span>The inner ring groups scenes. The outer ring gives their sources, with shares measured across all 495 Base questions.</span></figcaption>
+        </figure>
+        <div><h3>Image sources</h3>
+          <table class="source-table"><caption class="sr">Base questions per image source</caption><thead><tr><th scope="col">Source</th><th scope="col">Source type</th><th scope="col">Base questions</th></tr></thead><tbody>
+            <tr><th scope="row">VSR</th><td>3D</td><td>369</td></tr><tr><th scope="row">Visual Genome</th><td>3D</td><td>64</td></tr><tr><th scope="row">GQA</th><td>3D</td><td>25</td></tr><tr><th scope="row">PerceptionBench</th><td>3D</td><td>19</td></tr><tr><th scope="row">MazeBench</th><td>2D</td><td>8</td></tr><tr><th scope="row">Generated Spatial Grid</th><td>2D</td><td>6</td></tr><tr><th scope="row">OmniSpatial</th><td>3D</td><td>3</td></tr><tr><th scope="row">MathCanvas-Instruct</th><td>2D</td><td>1</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="answer-distribution interactive-panel" aria-labelledby="distribution-title">
+        <div class="distribution-heading"><div><p class="chart-eyebrow">Answer-set composition</p><h3 id="distribution-title">Most questions have more than one valid description</h3></div><p class="distribution-total">495<span>questions per variant</span></p></div>
+        <div class="distribution-legend" aria-label="Number of valid ordinary descriptions"><span><i class="answer-zero"></i>0 valid</span><span><i class="answer-one"></i>1 valid</span><span><i class="answer-multiple"></i>2+ valid</span></div>
+        <div id="answer-bars" class="answer-bars"></div>
+        <p class="distribution-readout" id="distribution-readout" aria-live="polite">Select a segment to inspect its share of the benchmark.</p>
+        <div class="diversity-insight"><div><h4>Different ways to locate the same target</h4><p>Among the 317 multi-answer Base questions, valid descriptions often vary in both relation and reference object.</p></div><div class="diversity-measures"><div><span>Different relations</span><strong>303 / 317</strong><div class="diversity-track" aria-hidden="true"><i style="width:95.5836%"></i></div></div><div><span>Different reference objects</span><strong>310 / 317</strong><div class="diversity-track" aria-hidden="true"><i style="width:97.7918%"></i></div></div><p>These groups overlap.</p></div></div>
+      </div>
+      <table class="coverage-table">
+        <caption class="sr">Questions, ordinary candidates and answer-set sizes by variant</caption>
+        <thead><tr><th scope="col">Composition</th><th scope="col">Base</th><th scope="col">Augmented</th></tr></thead>
+        <tbody>
+          <tr data-composition="questions"><th scope="row">Questions</th><td>495</td><td>495</td></tr>
+          <tr><th scope="row">Ordinary candidates</th><td>2,000</td><td>2,021</td></tr>
+          <tr data-composition="zero"><th scope="row">Questions with zero valid descriptions<sup>†</sup></th><td>48</td><td>57</td></tr>
+          <tr data-composition="one"><th scope="row">Questions with one valid description</th><td>130</td><td>136</td></tr>
+          <tr data-composition="multiple"><th scope="row">Questions with two or more</th><td>317</td><td>302</td></tr>
+        </tbody>
+      </table>
+      <p class="footnote">† When no ordinary description is valid, the correct selection is “None of the above.”</p>
+    </div></section>
+    <section id="pipeline" class="section"><div class="wrap">
+      <div class="article-intro"><h2>Construction pipeline</h2><p>The evaluation questions and the training pool share a candidate-generation step. Their source images and label-review procedures differ.</p></div>
+      <div class="pipeline-lab" data-stage="targets">
+        <div class="pipeline-heading"><div><p class="pipeline-eyebrow">TWO TRACKS / ONE TARGET-CENTERED TASK</p><h3>From images to complete answer sets</h3></div><p>Select a stage to follow both tracks.</p></div>
+        <div class="pipeline-tabs" role="tablist" aria-label="Construction stage">
+          <button type="button" id="stage-targets" role="tab" aria-selected="true" aria-controls="pipeline-detail" tabindex="0" data-stage="targets"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12V3h9m8 0h9v9m0 8v9h-9M12 29H3v-9"/><circle cx="16" cy="16" r="6"/></svg><span>Select targets</span></button>
+          <button type="button" id="stage-candidates" role="tab" aria-selected="false" aria-controls="pipeline-detail" tabindex="-1" data-stage="candidates"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 16h9m0-10v20m0-20h7m-7 10h7m-7 10h7"/><circle cx="6" cy="16" r="4"/></svg><span>Generate candidates</span></button>
+          <button type="button" id="stage-review" role="tab" aria-selected="false" aria-controls="pipeline-detail" tabindex="-1" data-stage="review"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 12 5v9c0 6-8 12-12 14C12 28 4 22 4 16V7Zm-7 13 5 5 9-10"/></svg><span>Review labels</span></button>
+          <button type="button" id="stage-assembly" role="tab" aria-selected="false" aria-controls="pipeline-detail" tabindex="-1" data-stage="assembly"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h10v10H3Zm16 0h10v10H19ZM3 19h10v10H3Zm16 0 4 5 7-9"/></svg><span>Assemble questions</span></button>
+        </div>
+        <div class="pipeline-lanes">
+          <div class="pipeline-lane benchmark-lane"><div class="lane-label"><span class="lane-key"></span><h4>Benchmark</h4><p>Evaluation set</p></div><div class="pipeline-node is-active" data-node="targets"><strong>8 image sources</strong><span>Human-written questions</span></div><div class="pipeline-node" data-node="candidates"><strong>7 VLMs</strong><span>Distinct descriptions</span></div><div class="pipeline-node" data-node="review"><strong>Human review</strong><span>Two reviewers</span></div><div class="pipeline-node" data-node="assembly"><strong>495 pairs</strong><span>Base + Augmented</span></div></div>
+          <div class="pipeline-lane training-lane"><div class="lane-label"><span class="lane-key"></span><h4>Training</h4><p>TCR-QAS</p></div><div class="pipeline-node is-active" data-node="targets"><strong>3DSRBench</strong><span>Relation-based rewriting</span></div><div class="pipeline-node" data-node="candidates"><strong>7 VLMs</strong><span>Candidate descriptions</span></div><div class="pipeline-node" data-node="review"><strong>Model consensus</strong><span>Three-model agreement</span></div><div class="pipeline-node" data-node="assembly"><strong>1,786 questions</strong><span>8,288 descriptions</span></div></div>
+        </div>
+        <div id="pipeline-detail" class="pipeline-detail" role="tabpanel" tabindex="0" aria-labelledby="stage-targets"><article><span class="detail-track">BENCHMARK</span><h4 id="pipeline-bench-title">Choose a target with several spatial anchors</h4><p id="pipeline-bench-copy">Annotators select images from eight sources and write questions about objects that can be located in several ways.</p></article><article><span class="detail-track">TRAINING</span><h4 id="pipeline-train-title">Rewrite relation annotations around one target</h4><p id="pipeline-train-copy">TCR-QAS uses images and relation annotations from 3DSRBench to form questions about a single target.</p></article></div>
+      </div>
+      <figure class="pipeline-figure">
+        <figcaption class="pipeline-figure-caption"><strong>Original construction diagram</strong><span>Inspect the source selection, generation, review and assembly details.</span></figcaption>
+        <img src="assets/paper-pipeline.webp" width="2200" height="1165" loading="lazy" alt="The original two-track construction diagram, from benchmark image sources and 3DSRBench training annotations through candidate generation, label review and multi-select question assembly.">
+      </figure>
+    </div></section>
+    <section id="metrics" class="section"><div class="wrap">
+      <div class="article-intro"><h2>Metric analysis</h2><p>For the closed laptop in the teaser, A, B, C and E are valid. Try selecting three of them, then add D. A missed description and an unsupported claim change the scores in different ways.</p></div>
+      <div class="metric-lab interactive-panel">
+        <h3>Test EM, EFC, FSR and the PEFC reward</h3>
+        <div class="presets" role="group" aria-label="Example selections">
+          <button type="button" data-preset="ABCE">Exact {A,B,C,E}</button><button type="button" data-preset="ABE">Partial {A,B,E}</button><button type="button" data-preset="ABD">False {A,B,D}</button><button type="button" data-preset="G">Wrong “None” {G}</button>
+        </div>
+        <div class="selection-map" role="group" aria-label="Selection breakdown">
+          <div class="selection-group selection-correct"><h4><span class="selection-symbol" aria-hidden="true">✓</span>Selected valid <span id="selection-correct-count"></span></h4><div id="selection-correct" class="selection-tokens"></div></div>
+          <div class="selection-group selection-missed"><h4><span class="selection-symbol" aria-hidden="true">○</span>Omitted valid <span id="selection-missed-count"></span></h4><div id="selection-missed" class="selection-tokens"></div></div>
+          <div class="selection-group selection-false"><h4><span class="selection-symbol" aria-hidden="true">×</span>False ordinary <span id="selection-false-count"></span></h4><div id="selection-false" class="selection-tokens"></div></div>
+          <p class="selection-special" id="selection-special" hidden></p>
+        </div>
+        <div class="metric-layout">
+          <fieldset class="sim-choices"><legend>Select descriptions</legend><div id="sim-options"></div></fieldset>
+          <div class="metric-readout" aria-live="polite" aria-atomic="true">
+            <dl class="score-tiles"><div><dt>EM ↑</dt><dd id="sim-em"></dd></div><div><dt>EFC ↑</dt><dd id="sim-efc"></dd></div><div><dt>FSR ↓</dt><dd id="sim-fsr"></dd></div><div><dt>PEFC reward</dt><dd id="sim-pefc"></dd></div></dl>
+            <div class="reward-scale"><div class="reward-scale-heading"><span>Penalty</span><span>Error-free credit</span></div><div class="reward-track" id="reward-meter" role="meter" aria-label="PEFC training reward" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0.75"><span class="reward-fill" id="reward-fill"></span><span class="reward-zero"></span><span class="reward-marker" id="reward-marker"></span></div><div class="reward-ticks" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div></div>
+            <p class="sim-analysis" id="sim-analysis"></p>
+          </div>
+        </div>
+        <p class="lab-note">EM and EFC are averaged across questions in the benchmark. FSR is pooled over incorrect ordinary options. Here its denominator is two (D and F). G is the special “None of the above” option. PEFC is the training reward on a −1 to +1 scale.</p>
+      </div>
+    </div></section>
+    <section id="results" class="section results"><div class="wrap">
+      <div class="article-intro"><h2>Evaluation results</h2><p>Complete-set recognition remains difficult across the thirteen evaluated models. Their scores also reveal different balances between missing valid descriptions and accepting incorrect ones.</p></div>
+      <div class="result-highlights">
+        <article><p>Best Base exact match</p><strong>33.13<span>%</span></strong><p>Gemini 3.8 Flash High, on 495 Base questions.</p></article>
+        <article><p>Best Augmented exact match</p><strong>33.13<span>%</span></strong><p>Claude Opus 5.5 High, on 495 Augmented questions.</p></article>
+        <article><p>Valid but incomplete</p><strong>53.9<span>%</span></strong><p>Gemini 3.8 Flash High selects a correct subset on 171 of 317 multi-answer Base questions.</p></article>
+      </div>
+      <div class="results-tabs" role="tablist" aria-label="Results presentation">
+        <button id="results-charts-tab" type="button" role="tab" aria-selected="true" aria-controls="results-charts" tabindex="0" data-result-tab="charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15V10M13 15V6M18 15v-4"/></svg>Charts &amp; analysis</button>
+        <button id="results-leaderboard-tab" type="button" role="tab" aria-selected="false" aria-controls="results-leaderboard" tabindex="-1" data-result-tab="leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 5v14M4 14h16"/></svg>Leaderboard</button>
+      </div>
+      <div id="results-charts" role="tabpanel" aria-labelledby="results-charts-tab">
+        <div class="chart-sections" role="group" aria-label="Chart collection">
+          <button type="button" data-chart-section="benchmark" aria-pressed="true">Benchmark</button>
+          <button type="button" data-chart-section="diagnosis" aria-pressed="false">Caption retries &amp; errors</button>
+          <button type="button" data-chart-section="training" aria-pressed="false">Post-training</button>
+        </div>
+        <div id="chart-benchmark" class="chart-section">
+          <figure class="chart-card main-chart">
+            <div class="chart-heading"><div><p class="chart-eyebrow">13 vision–language models</p><h3>Recognizing the complete set</h3></div><div class="chart-controls"><label>Metric<select id="benchmark-metric"><option value="em">Exact match ↑</option><option value="efc">Error-free coverage ↑</option><option value="fsr">False-selection rate ↓</option></select></label><label>Option order<select id="benchmark-seed"><option value="42">Seed 42 · Main</option><option value="24">Seed 24</option></select></label></div></div>
+            <p class="chart-insight" id="benchmark-insight" aria-live="polite"></p>
+            <div class="chart-legend"><span><i class="key-base"></i>Base</span><span><i class="key-augmented"></i>Augmented</span><span class="chart-unit" id="benchmark-unit"></span></div>
+            <div id="benchmark-plot" class="comparison-chart" role="img"></div>
+            <figcaption>Each variant contains 495 questions. Bars start at zero. Models are ordered by the selected Base metric.</figcaption>
+          </figure>
+          <div class="chart-pair">
+            <figure class="chart-card"><p class="chart-eyebrow">Partial recognition</p><h3>Correct subsets do not complete the set</h3><p class="chart-description">For Gemini 3.8 Flash High, error-free coverage exceeds exact match by <strong>16.81 points</strong> on Base.</p><div id="coverage-plot" class="compact-chart" role="img" aria-label="Gemini 3.8 Flash High: exact match 33.13 percent and error-free coverage 49.94 percent."></div><figcaption>Main evaluation, seed 42. EFC credits correct subsets that exact match does not.</figcaption></figure>
+            <figure class="chart-card"><p class="chart-eyebrow">Different error profiles</p><h3>The same accuracy hides different errors</h3><p class="chart-description">Both models reach <strong>27.47% exact match</strong>, while their false-selection rates differ by <strong>24.46 points</strong>.</p><div id="error-gap-plot" class="compact-chart" role="img" aria-label="At the same 27.47 percent exact match, Doubao has 18.06 percent false-selection rate and Qwen3.8-27B has 42.52 percent."></div><figcaption>Main evaluation, seed 42 · Base FSR, lower is better.</figcaption></figure>
+          </div>
+        </div>
+        <div id="chart-diagnosis" class="chart-section" hidden>
+          <figure class="chart-card">
+            <div class="chart-heading"><div><p class="chart-eyebrow">Six-model diagnosis</p><h3>How scores change across caption retries</h3></div><div class="chart-controls"><label>Metric<select id="diagnostic-metric"><option value="em">Exact match ↑</option><option value="efc">Error-free coverage ↑</option><option value="fsr">False-selection rate ↓</option></select></label></div></div>
+            <p id="diagnostic-insight" class="chart-insight" aria-live="polite"></p>
+            <div id="diagnostic-legend" class="model-legend" role="group" aria-label="Highlight a model"></div>
+            <div id="diagnostic-plot" class="line-chart"></div>
+            <p id="diagnostic-readout" class="chart-readout" aria-live="polite">Select a model above to read all three scores and separate overlapping points.</p>
+            <figcaption>Scores use all 495 Base questions. Later stages retain previously exact answers. C₀: no caption; P: perception caption; PR: perception and reasoning captions.</figcaption>
+          </figure>
+          <figure class="chart-card">
+            <div class="chart-heading"><div><p class="chart-eyebrow">4,146 assigned option errors</p><h3>Spatial and semantic reasoning have different error directions</h3></div></div>
+            <p class="chart-description">Spatial reasoning is the largest category and contains more false selections than omissions. Logical and semantic reasoning shows the opposite balance.</p>
+            <div class="chart-legend"><span><i class="key-fp"></i>False selections (FP)</span><span><i class="key-fn"></i>Omissions (FN)</span><span class="chart-unit">Assigned errors · count</span></div>
+            <div id="taxonomy-plot" class="taxonomy-chart" role="img" aria-label="Seven error categories split into false selections and omissions."></div>
+            <figcaption>Option-error labels from 2,073 incorrect responses across six models. FP counts selected non-gold options; FN counts omitted gold options.</figcaption>
+          </figure>
+        </div>
+        <div id="chart-training" class="chart-section" hidden>
+          <figure class="chart-card">
+            <div class="chart-heading"><div><p class="chart-eyebrow">Qwen3.5-4B · Base</p><h3>PEFC improves coverage while reducing false selections</h3></div></div>
+            <p class="chart-description">Compared with GRPO using EFC reward, PEFC increases exact match by <strong>1.62 points</strong> and error-free coverage by <strong>3.92 points</strong>, while reducing the false-selection rate by <strong>13.52 points</strong>.</p>
+            <div id="training-plots" class="training-plots"></div>
+            <figcaption>All five evaluated methods. Scores are percentages. SFT scores average single responses over eight samples per question. Each subplot starts at zero.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div id="results-leaderboard" role="tabpanel" aria-labelledby="results-leaderboard-tab" hidden>
+      <div class="board interactive-panel">
+        <h3>Interactive leaderboard</h3>
+        <p id="board-summary"></p>
+        <div class="board-tabs" role="group" aria-label="Evaluation table">
+          <button type="button" data-board="main" aria-pressed="true">Main <span>(Seed 42 · 13)</span></button>
+          <button type="button" data-board="order" aria-pressed="false">Seed 24 ablation <span>(13)</span></button>
+          <button type="button" data-board="diagnostic" aria-pressed="false">Caption retries &amp; FP/FN <span>(6)</span></button>
+          <button type="button" data-board="training" aria-pressed="false">PEFC post-training <span>(5)</span></button>
+        </div>
+        <div class="board-tools"><label class="search-field"><span aria-hidden="true">⌕</span><input type="search" id="board-search" autocomplete="off" aria-label="Filter leaderboard rows" placeholder="Search models…"></label>
+          <label class="diagnostic-select" hidden>View <select id="diag-view"><option value="initial">Initial · C₀</option><option value="perception">Perception caption · P</option><option value="reasoning">Both captions · PR</option><option value="profile">FP/FN attribution</option><option value="direction">R1/R2 error direction</option><option value="categories">Pooled error categories</option></select></label>
+          <span id="row-count" aria-live="polite"></span></div>
+        <div class="board-scroll" tabindex="0" role="region" aria-label="Scrollable results table">
+          <table id="board-table"><caption id="table-caption" class="sr"></caption><thead></thead><tbody id="scores"></tbody></table>
+        </div>
+        <p class="board-note" id="board-note"></p>
+      </div>
+      </div>
+    </div></section>
+    <section id="citation" class="section citation"><div class="wrap">
+      <div class="citation-header"><h2>Citation</h2><button id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11v14H8zM15 3H4v14"/></svg><span id="copy-label">Copy</span></button></div>
+      <p class="citation-intro">Please cite CoSpatial-Bench if you find the benchmark useful for your research.</p>
+      <div class="bib"><pre id="bib" tabindex="0" aria-label="BibTeX citation">@misc{zhou2026cospatialbench,
+  title = {Do Large {VLMs} Understand Spatial Relations? Benchmarking {Omni-relation} Spatial Understanding},
+  author = {Jiajing Zhou and Guoqing Ma and Shangpin Peng and Weinong Wang and Takashi Isobe and Jun Yu and Xin Li and Wenjie Pei},
+  year = {2026},
+  eprint = {2612.02015},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.02015}
+}</pre></div>
+      <span class="sr" id="copy-status" aria-live="polite"></span>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg?v=research-flow-15" alt="" width="28" height="31">CoSpatial<span>-Bench</span></a><a class="text-link" href="#top">Back to top ↑</a></div></footer>
+  <dialog id="quiz" aria-labelledby="quiz-title">
+    <div class="quiz-head"><span class="eyebrow" id="quiz-tag">Example</span><button id="close" class="round" aria-label="Close example">×</button></div>
+    <div class="quiz-grid">
+      <div class="quiz-photo"><img id="quiz-image" alt=""></div>
+      <form id="quiz-form">
+        <h2 id="quiz-title" tabindex="-1"></h2>
+        <fieldset><legend>Select all valid descriptions.</legend><div id="options"></div></fieldset>
+        <button class="button primary" type="submit">Check answer</button>
+        <p id="feedback" role="status"></p>
+      </form>
+    </div>
+    <nav class="quiz-navigation" aria-label="Sample questions">
+      <button id="quiz-prev" type="button">← Previous</button>
+      <span id="quiz-position" aria-live="polite"></span>
+      <button id="quiz-next" type="button">Next →</button>
+    </nav>
+  </dialog>
+</body></html>
