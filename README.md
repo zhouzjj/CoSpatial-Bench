@@ -26,19 +26,6 @@
 
 Valid answers for the closed laptop: **{A, B, C, E}**.
 
-## Resources and Release Status
-
-| Resource | Status |
-| --- | --- |
-| Interactive project page | [Website](https://zhouzjj.github.io/CoSpatial-Bench/) · [Source](docs/) |
-| Paper / arXiv link | Available: [arXiv:2612.02015](https://arxiv.org/abs/2612.02015) · [PDF](https://arxiv.org/pdf/2612.02015) |
-| Benchmark data | Available on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
-| Model inference and evaluation code | Not yet released in this repository |
-| Data-construction code (including TCR-QAS) | Not yet released in this repository |
-| Training code (SFT / GRPO / PEFC) | Not yet released in this repository |
-
-The `docs/` directory contains the project website and interactive demonstrations.
-
 ## Dataset
 
 Download the released benchmark files from [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench/tree/main). Dataset sizes reported in the paper:
