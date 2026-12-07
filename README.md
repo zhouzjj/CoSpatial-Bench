@@ -12,9 +12,9 @@ The closed laptop has four valid descriptions with different reference objects a
 
 **CoSpatial-Bench** evaluates whether vision-language models can recognize **all and only the valid spatial descriptions of one target** within a supplied candidate set. A model may correctly locate an object relative to one reference object while missing another valid relation or accepting an unsupported description. Our multi-select task makes both omissions and false selections visible.
 
-**Authors:** Jiajing Zhou<sup>1,6,*</sup>, Guoqing Ma<sup>2,*</sup>, Shangpin Peng<sup>3</sup>, Weinong Wang<sup>4,‡</sup>, Takashi Isobe<sup>5</sup>, Jun Yu<sup>1</sup>, Xin Li<sup>6,†</sup>, Wenjie Pei<sup>1,†</sup>.
+**Authors:** Jiajing Zhou<sup>1,6,&#42;</sup>, Guoqing Ma<sup>2,&#42;</sup>, Shangpin Peng<sup>3</sup>, Weinong Wang<sup>4,‡</sup>, Takashi Isobe<sup>5</sup>, Jun Yu<sup>1</sup>, Xin Li<sup>6,†</sup>, Wenjie Pei<sup>1,†</sup>.
 
-\* Equal contribution · † Corresponding authors · ‡ Project lead
+&#42; Equal contribution (co-first authors) · † Corresponding authors · ‡ Project lead
 
 <details>
 <summary>Affiliations</summary>
