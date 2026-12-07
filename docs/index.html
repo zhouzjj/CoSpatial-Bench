@@ -35,10 +35,10 @@
   <link rel="preload" href="assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css?v=website-review-19">
   <script defer src="data.js?v=website-review-19"></script>
-  <script defer src="app.js?v=website-review-19"></script>
+  <script defer src="app.js?v=release-copy-20"></script>
   <script defer src="benchmark.js?v=pipeline-inline-16"></script>
   <script defer src="evaluation.js?v=website-review-19"></script>
-  <script defer src="charts.js?v=website-review-19"></script>
+  <script defer src="charts.js?v=release-copy-20"></script>
   <script type="module" src="space-scene.js?v=research-flow-15"></script>
 </head>
 <body>
@@ -73,7 +73,7 @@
         </div>
         <div class="resource-links" aria-label="Paper resources">
           <a class="paper-resource" href="https://arxiv.org/abs/2612.02015" aria-label="Read the paper on arXiv"><img src="assets/paper.svg" alt=""><span>Paper</span></a>
-          <a href="https://github.com/zhouzjj/CoSpatial-Bench"><img class="github-symbol" src="assets/github.svg" alt=""><span>Code</span></a>
+          <a href="https://github.com/zhouzjj/CoSpatial-Bench"><img class="github-symbol" src="assets/github.svg" alt=""><span>GitHub</span></a>
           <a href="https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench"><img src="assets/huggingface.svg" alt=""><span>Dataset</span></a>
         </div>
         </div>
@@ -82,7 +82,8 @@
     </section>
     <section id="overview" class="section"><div class="wrap">
       <div class="article-intro"><h2>Overview</h2>
-        <p>CoSpatial-Bench evaluates whether vision–language models can recognize all valid spatial descriptions of a target. A closed laptop can be in front of a vase, closer to the viewer than an open laptop, and directly under a pair of headphones. The task is to identify the full set of supported descriptions.</p>
+        <p>CoSpatial-Bench asks vision–language models to select all valid descriptions of a target from candidates spanning different spatial relations and reference objects. Paired Base and Augmented questions test changes in referring expressions, viewpoints and spatial conditions.</p>
+        <p class="sub"><strong>Release status:</strong> Benchmark data are available on <a href="https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench">Hugging Face</a>. Evaluation, data-construction and training code are not yet released in this repository.</p>
       </div>
       <dl class="overview-stats">
         <div><dt>495</dt><dd>Base–Augmented pairs</dd></div>
@@ -91,18 +92,18 @@
         <div><dt>13</dt><dd>Evaluated VLMs</dd></div>
       </dl>
       <nav class="overview-links" aria-label="Explore the benchmark">
-        <a href="#task"><span>Task definition <b aria-hidden="true">↗</b></span><p>Select every valid spatial description, then compare paired questions.</p></a>
+        <a href="#task"><span>Task definition <b aria-hidden="true">↗</b></span><p>Read the answer rules and try paired examples.</p></a>
         <a href="#statistics"><span>Benchmark statistics <b aria-hidden="true">↗</b></span><p>Explore the image sources, scene types and answer-set sizes.</p></a>
         <a href="#pipeline"><span>Construction pipeline <b aria-hidden="true">↗</b></span><p>Follow candidate generation, label review and question assembly.</p></a>
         <a href="#results"><span>Evaluation results <b aria-hidden="true">↗</b></span><p>Compare recognition, errors and post-training results.</p></a>
       </nav>
       <figure class="paper-figure teaser">
         <div class="figure-frame"><img src="assets/paper-teaser.webp" width="2000" height="988" loading="lazy" alt="The paper’s original diagram shows a closed laptop, seven answer options, and lines connecting valid descriptions to reference objects."></div>
-        <figcaption><span><strong>Where is the closed laptop?</strong> A, B, C and E describe the target correctly. C locates it on the dining table and mentions the headphones. E uses the headphones alone.</span></figcaption>
+        <figcaption><span><strong>Valid answers: A, B, C and E.</strong> The descriptions use different reference objects and levels of detail.</span></figcaption>
       </figure>
     </div></section>
     <section id="task" class="section"><div class="wrap">
-      <div class="article-intro"><h2>Task definition</h2><p>Given an image, a target and a list of candidate descriptions, select every description supported by the image. The spatial relation, reference object and essential qualifiers must all fit the question’s reference frame. If none of the descriptions holds, select “None of the above” alone.</p></div>
+      <div class="article-intro"><h2>Task definition</h2><p>Judge each candidate under the question’s reference frame. Its spatial relation, reference object and essential qualifiers must be supported by the image. Select “None of the above” alone when every ordinary description is incorrect.</p></div>
       <div class="relation-story" id="relation-story" data-selection="complete" aria-labelledby="relation-story-title">
         <div class="relation-visual">
           <p class="relation-kicker">ONE TARGET / MULTIPLE REFERENCES</p>
@@ -185,16 +186,16 @@
         <div class="relation-copy">
           <p class="relation-kicker">RELATIONAL COMPLETENESS</p>
           <h3 id="relation-story-title">One target.<br> Every valid description.</h3>
-          <p>The same object can be located through different relations and reference objects. Finding one correct description leaves other supported descriptions unresolved.</p>
+          <p>The vase, open laptop, table and headphones each provide a reference for locating the closed laptop.</p>
           <div class="relation-modes" role="group" aria-label="Compare partial and complete recognition">
             <button type="button" data-relation-mode="single" aria-pressed="false">One valid description</button>
             <button type="button" data-relation-mode="complete" aria-pressed="true">All valid descriptions</button>
           </div>
           <div class="relation-status" aria-live="polite" aria-atomic="true">
             <strong id="relation-selection">Complete set: {A, B, C, E}</strong>
-            <p id="relation-explanation">All four valid descriptions are included. The unsupported options D, F and G are left out.</p>
+            <p id="relation-explanation">Selected: A, B, C and E. Excluded: D, F and G.</p>
           </div>
-          <p class="relation-principle">Select <strong>all and only</strong> the valid descriptions in the supplied candidate set.</p>
+          <p class="relation-principle">Switch between <strong>{A}</strong> and <strong>{A, B, C, E}</strong> to see which relations are covered.</p>
         </div>
       </div>
       <h3 class="subhead">How the paired questions differ</h3>
@@ -262,12 +263,12 @@
         <div id="pipeline-detail" class="pipeline-detail" role="tabpanel" tabindex="0" aria-labelledby="stage-targets"><article><span class="detail-track">BENCHMARK</span><h4 id="pipeline-bench-title">Choose a target with several spatial anchors</h4><p id="pipeline-bench-copy">Annotators select images from eight sources and write questions about objects that can be located in several ways.</p></article><article><span class="detail-track">TRAINING</span><h4 id="pipeline-train-title">Rewrite relation annotations around one target</h4><p id="pipeline-train-copy">TCR-QAS uses images and relation annotations from 3DSRBench to form questions about a single target.</p></article></div>
       </div>
       <figure class="pipeline-figure">
-        <figcaption class="pipeline-figure-caption"><strong>Original construction diagram</strong><span>Inspect the source selection, generation, review and assembly details.</span></figcaption>
+        <figcaption class="pipeline-figure-caption"><strong>Construction diagram</strong><span>Sources, candidate generation, label review and question assembly.</span></figcaption>
         <img src="assets/paper-pipeline.webp" width="2200" height="1165" loading="lazy" alt="The original two-track construction diagram, from benchmark image sources and 3DSRBench training annotations through candidate generation, label review and multi-select question assembly.">
       </figure>
     </div></section>
     <section id="metrics" class="section"><div class="wrap">
-      <div class="article-intro"><h2>Metric analysis</h2><p>For the closed laptop in the teaser, A, B, C and E are valid. Try selecting three of them, then add D. A missed description and an unsupported claim change the scores in different ways.</p></div>
+      <div class="article-intro"><h2>Metric analysis</h2><p>For the laptop example, the correct set is {A, B, C, E}. Change the selection to compare EM, EFC, FSR and PEFC.</p></div>
       <div class="metric-lab interactive-panel">
         <h3>Test EM, EFC, FSR and the PEFC reward</h3>
         <div class="presets" role="group" aria-label="Example selections">
@@ -291,7 +292,7 @@
       </div>
     </div></section>
     <section id="results" class="section results"><div class="wrap">
-      <div class="article-intro"><h2>Evaluation results</h2><p>Complete-set recognition remains difficult across the thirteen evaluated models. Their scores also reveal different balances between missing valid descriptions and accepting incorrect ones.</p></div>
+      <div class="article-intro"><h2>Evaluation results</h2><p>Compare the thirteen models on Base and Augmented, then inspect caption-supported retries and post-training results.</p></div>
       <div class="result-highlights">
         <article><p>Best Base exact match</p><strong>33.13<span>%</span></strong><p>Gemini 3.8 Flash High, on 495 Base questions.</p></article>
         <article><p>Best Augmented exact match</p><strong>33.13<span>%</span></strong><p>Claude Opus 5.5 High, on 495 Augmented questions.</p></article>
@@ -316,7 +317,7 @@
             <figcaption>Each variant contains 495 questions. Bars start at zero. Models are ordered by the selected Base metric.</figcaption>
           </figure>
           <div class="chart-pair">
-            <figure class="chart-card"><p class="chart-eyebrow">Partial recognition</p><h3>Correct subsets do not complete the set</h3><p class="chart-description">For Gemini 3.8 Flash High, error-free coverage exceeds exact match by <strong>16.81 points</strong> on Base.</p><div id="coverage-plot" class="compact-chart" role="img" aria-label="Gemini 3.8 Flash High: exact match 33.13 percent and error-free coverage 49.94 percent."></div><figcaption>Main evaluation, seed 42. EFC credits correct subsets that exact match does not.</figcaption></figure>
+            <figure class="chart-card"><p class="chart-eyebrow">Partial recognition</p><h3>Coverage beyond exact matches</h3><p class="chart-description">For Gemini 3.8 Flash High, error-free coverage exceeds exact match by <strong>16.81 points</strong> on Base.</p><div id="coverage-plot" class="compact-chart" role="img" aria-label="Gemini 3.8 Flash High: exact match 33.13 percent and error-free coverage 49.94 percent."></div><figcaption>Main evaluation, seed 42 · Base scores.</figcaption></figure>
             <figure class="chart-card"><p class="chart-eyebrow">Different error profiles</p><h3>The same accuracy hides different errors</h3><p class="chart-description">Both models reach <strong>27.47% exact match</strong>, while their false-selection rates differ by <strong>24.46 points</strong>.</p><div id="error-gap-plot" class="compact-chart" role="img" aria-label="At the same 27.47 percent exact match, Doubao has 18.06 percent false-selection rate and Qwen3.8-27B has 42.52 percent."></div><figcaption>Main evaluation, seed 42 · Base FSR, lower is better.</figcaption></figure>
           </div>
         </div>

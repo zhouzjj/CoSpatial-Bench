@@ -1,16 +1,8 @@
 # Do Large VLMs Understand Spatial Relations? Benchmarking Omni-relation Spatial Understanding
 
-
-
 [![Project Page](https://img.shields.io/badge/Project-Website-blue)](https://zhouzjj.github.io/CoSpatial-Bench/)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-red)](https://arxiv.org/pdf/2612.02015)
 [![Dataset: Hugging Face](https://img.shields.io/badge/Dataset-Hugging_Face-yellow)](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)
-
-<img src="images/teaser.jpg" alt="One target admits several valid spatial descriptions. The complete answer set is A, B, C, E." width="100%">
-
-The closed laptop has four valid descriptions with different reference objects and levels of detail: **{A, B, C, E}**. Selecting one correct description does not recover the complete answer set.
-
-**CoSpatial-Bench** evaluates whether vision-language models can recognize **all and only the valid spatial descriptions of one target** within a supplied candidate set. A model may correctly locate an object relative to one reference object while missing another valid relation or accepting an unsupported description. Our multi-select task makes both omissions and false selections visible.
 
 **Authors:** Jiajing Zhou<sup>1,6,&#42;</sup>, Guoqing Ma<sup>2,&#42;</sup>, Shangpin Peng<sup>3</sup>, Weinong Wang<sup>4,‡</sup>, Takashi Isobe<sup>5</sup>, Jun Yu<sup>1</sup>, Xin Li<sup>6,†</sup>, Wenjie Pei<sup>1,†</sup>.
 
@@ -28,27 +20,28 @@ The closed laptop has four valid descriptions with different reference objects a
 
 </details>
 
-## Features
+**CoSpatial-Bench** tests whether vision-language models can select all valid spatial descriptions of a target from a supplied candidate set while rejecting incorrect ones. Candidates vary in spatial relation and reference object; Base–Augmented pairs test changes in referring expressions, viewpoints and spatial conditions.
 
-- **Complete valid-set recognition:** Select every supported description of a fixed target while excluding unsupported alternatives, across different spatial relations and reference objects.
-- **Human-reviewed benchmark:** 495 Base questions with 2,000 ordinary candidate descriptions, including single-answer, multi-answer, and none-of-the-above cases.
-- **Paired evaluation:** Each Base question has an Augmented counterpart that changes referring expressions, viewpoints, or spatial conditions.
-- **Complementary metrics:** Exact Match (EM), Error-Free Coverage (EFC), and False Selection Rate (FSR) distinguish complete recognition, valid partial coverage, and false acceptance.
-- **Diagnostic and training studies:** The paper evaluates 13 VLMs, analyzes six models with staged caption support and trajectory-based attribution, and compares SFT and GRPO rewards on Qwen3.5-4B.
+<img src="images/teaser.jpg" alt="One target admits several valid spatial descriptions. The complete answer set is A, B, C, E." width="100%">
 
-## Release Status
+Valid answers for the closed laptop: **{A, B, C, E}**.
+
+## Resources and Release Status
 
 | Resource | Status |
 | --- | --- |
 | Interactive project page | [Website](https://zhouzjj.github.io/CoSpatial-Bench/) · [Source](docs/) |
 | Paper / arXiv link | Available: [arXiv:2612.02015](https://arxiv.org/abs/2612.02015) · [PDF](https://arxiv.org/pdf/2612.02015) |
 | Benchmark data | Available on [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench) |
+| Model inference and evaluation code | Not yet released in this repository |
+| Data-construction code (including TCR-QAS) | Not yet released in this repository |
+| Training code (SFT / GRPO / PEFC) | Not yet released in this repository |
+
+The `docs/` directory contains the project website and interactive demonstrations.
 
 ## Dataset
 
-The benchmark data are available on **[ucas-jason/CoSpatial-Bench](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench)**. Browse and download the released files from the [Hugging Face dataset repository](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench/tree/main).
-
-The paper reports the following dataset sizes:
+Download the released benchmark files from [Hugging Face](https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench/tree/main). Dataset sizes reported in the paper:
 
 | Component | Questions | Ordinary candidates | Purpose |
 | --- | ---: | ---: | --- |
@@ -64,13 +57,13 @@ Candidate counts exclude **"None of the above options is correct."** Base and Au
 - **Person-centered viewpoint:** Express spatial relations in a depicted person's body-centered reference frame.
 - **Counterfactual horizontal mirror:** Ask about a reflected scene while leaving the displayed image unchanged.
 
-Each variant is evaluated against its own reviewed gold answer set.
+Each variant has its own human-reviewed gold answer set.
 
 ## Evaluation Protocol
 
-Each input contains an image, a question, and the full candidate list, including the none-of-the-above option. The model returns a JSON object with `reasoning` followed by `selected_options`; scoring uses the final selected set.
+Each input includes an image, a question and all candidates, including “None of the above.” The response is JSON with `reasoning` and `selected_options`; scoring uses the selected set.
 
-A description is valid when its material claims are supported by the image and it answers the question under the applicable reference frame. Different valid descriptions may use different reference objects or levels of specificity.
+A description is valid when its material claims are supported by the image and it answers the question under the applicable reference frame.
 
 | Metric | Direction | Definition |
 | --- | :---: | --- |
@@ -88,9 +81,9 @@ Main results use **option-order seed 42** and 495 questions per variant.
 
 **Base benchmark:** Exact Match (EM) on 495 questions with option-order seed 42. Higher is better. The dashed line is the mean of 10,000 random runs (**9.68%**).
 
-- **Complete recognition remains difficult.** The best EM is **33.13%** on both Base and Augmented, achieved by Gemini 3.8 Flash High and Claude Opus 5.5 High, respectively.
-- **Correct selections can still be incomplete.** On **53.9% of multi-answer Base questions**, Gemini 3.8 Flash selects a nonempty, error-free subset but omits other valid descriptions.
-- **Equal EM can hide different errors.** Qwen3.8-27B and Doubao Seed 2.0 Pro High both score **27.47 EM** on Base, but their EFC/FSR profiles differ substantially. Complete-set accuracy alone does not reveal the balance between omissions and false acceptance.
+- **Highest exact match.** The best EM is **33.13%** on both Base and Augmented, achieved by Gemini 3.8 Flash High and Claude Opus 5.5 High, respectively.
+- **Omissions.** On **53.9% of multi-answer Base questions**, Gemini 3.8 Flash selects a nonempty, error-free subset but omits other valid descriptions.
+- **Different error profiles.** Qwen3.8-27B and Doubao Seed 2.0 Pro High both score **27.47 EM** on Base, but their EFC/FSR profiles differ substantially.
 
 <details>
 <summary>Full results for all 13 VLMs</summary>
@@ -113,11 +106,13 @@ Main results use **option-order seed 42** and 495 questions per variant.
 
 </details>
 
+The paper also reports a six-model study of caption-supported retries and error attribution; details are available in the [paper](https://arxiv.org/abs/2612.02015) and [project page](https://zhouzjj.github.io/CoSpatial-Bench/#results).
+
 ### Post-training with PEFC
 
 **Penalized Error-Free Coverage (PEFC)** rewards error-free coverage and assigns graded negative feedback to false selections. It also penalizes empty or invalid outputs and incorrect selections of none of the above.
 
-In the paper's Qwen3.5-4B comparison, PEFC improves EM and EFC while reducing FSR relative to both the EM and EFC rewards. Its gains combine better complete-set recognition with lower false acceptance.
+On Qwen3.5-4B, GRPO with PEFC gives higher EM and EFC and lower FSR than GRPO with EM or EFC rewards.
 
 | Method | EM ↑ | EFC ↑ | FSR ↓ |
 | --- | ---: | ---: | ---: |
@@ -143,3 +138,4 @@ If you use CoSpatial-Bench in your research, please cite our [paper](https://arx
   url           = {https://arxiv.org/abs/2612.02015}
 }
 ```
+

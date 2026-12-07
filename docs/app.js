@@ -50,8 +50,8 @@ all('[data-relation-mode]').forEach(button => button.addEventListener('click', (
   setPressed('[data-relation-mode]', button);
   $('#relation-selection').textContent = single ? 'Correct subset: {A}' : 'Complete set: {A, B, C, E}';
   $('#relation-explanation').textContent = single
-    ? 'A is valid, but B, C and E are missing. A correct description does not establish complete recognition.'
-    : 'All four valid descriptions are included. The unsupported options D, F and G are left out.';
+    ? 'A is valid; B, C and E are missing.'
+    : 'Selected: A, B, C and E. Excluded: D, F and G.';
 }));
 const relationMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 let relationVisible = false;

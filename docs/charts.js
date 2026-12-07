@@ -160,7 +160,7 @@ function renderDiagnosticChart() {
   const finals = diagnosticRows.map(row => row[3][index]);
   const gaps = diagnosticRows.map(row => row[3][1] - row[3][0]);
   $('#diagnostic-insight').textContent = key === 'em'
-    ? 'Exact match rises for all six models, but the final PR scores range from ' + formatScore(Math.min(...finals)) + '% to ' + formatScore(Math.max(...finals)) + '%. Complete-set recognition remains unresolved on many questions.'
+    ? 'Exact match rises for all six models, but the final PR scores range from ' + formatScore(Math.min(...finals)) + '% to ' + formatScore(Math.max(...finals)) + '%.'
     : key === 'efc'
       ? 'Coverage rises at each stage for all six models. After PR, EFC still exceeds exact match by ' + formatScore(Math.min(...gaps)) + '–' + formatScore(Math.max(...gaps)) + ' points, reflecting remaining correct subsets.'
       : 'False-selection rates fall at each stage for every model, reaching ' + formatScore(Math.min(...finals)) + '–' + formatScore(Math.max(...finals)) + '% after PR.';
